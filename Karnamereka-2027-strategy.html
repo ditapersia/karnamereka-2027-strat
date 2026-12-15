@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnamereka — 2027 Mobile Web Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181f;
+      --surface-2: #22222c;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #ff4d4d;
+      --accent-2: #ffd166;
+      --accent-3: #4ecdc4;
+      --accent-4: #a78bfa;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --font-body: "Noto Sans", sans-serif;
+      --font-display: "Roboto", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #09090b;
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 86px;
+    }
+
+    h1, h2, h3, .brand, .badge, .hero-kicker, .tab-btn, .accordion-btn, .q-label, .pill-tag {
+      font-family: var(--font-display);
+    }
+
+    .mobile-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 15, 18, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 77, 77, 0.16);
+      color: #ff8080;
+      border: 1px solid rgba(255, 77, 77, 0.35);
+    }
+
+    main {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 77, 77, 0.16), rgba(78, 205, 196, 0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-sub {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card + .card {
+      margin-top: 10px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card .meta {
+      font-size: 0.8rem;
+      color: var(--accent-3);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #09090b;
+      border-color: var(--text);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Accordions */
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .accordion-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 16px 16px;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .accordion-item.open .accordion-panel {
+      display: block;
+    }
+
+    .accordion-panel ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .accordion-panel li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Roadmap Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quarter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .quarter-box:nth-child(2) { border-left-color: var(--accent-2); }
+    .quarter-box:nth-child(3) { border-left-color: var(--accent-3); }
+    .quarter-box:nth-child(4) { border-left-color: var(--accent-4); }
+
+    .q-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .q-text {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(24, 24, 31, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 6px;
+      z-index: 30;
+    }
+
+    .bottom-nav a {
+      font-family: var(--font-body);
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px 2px;
+    }
+
+    .bottom-nav a:hover,
+    .bottom-nav a:focus {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="brand">Karnamereka</div>
+      <span class="badge">2027 Plan</span>
+    </header>
+
+    <main>
+      <!-- 1. Overview & Positioning -->
+      <section id="overview" class="hero">
+        <div class="hero-kicker">Core Positioning &amp; Ecosystem</div>
+        <h1>Mainstream Reach, Rooted in Jogja</h1>
+        <p>
+          Bring Karnamereka to a mainstream reach while staying proud of Jogja roots, moving beyond
+          all-black punk tropes, and bridging Pop Punk &amp; Indie inside a grassroots/underground movement.
+        </p>
+        <div class="chip-row">
+          <span class="chip">Jogja Roots</span>
+          <span class="chip">Pop Punk × Indie</span>
+          <span class="chip">Grassroots / Underground</span>
+        </div>
+      </section>
+
+      <!-- Branding Perspective (Pentagram Lens) -->
+      <section id="brand-lens">
+        <div class="section-title">
+          <span>Branding Lens</span>
+          <span class="section-sub">Evolve without losing soul</span>
+        </div>
+        <div class="card">
+          <span class="pill-tag">Key Principle</span>
+          <h3>Protect the Core, Evolve the Expression</h3>
+          <ul>
+            <li><strong>Anchor in Jogja Truth:</strong> Define why Karnamereka exists and what stays sacred before changing surface visuals.</li>
+            <li><strong>Build a System, Not a Copy:</strong> Use reference bands as directional signals rather than cloning song or lyric formulas.</li>
+            <li><strong>Cohesive Touchpoints:</strong> Keep sound, visuals, story, and live energy working together across every release.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. Artist Reference Triangle -->
+      <section id="triangle">
+        <div class="section-title">
+          <span>Reference Triangle</span>
+          <span class="section-sub">Tap a corner</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="blink">Blink-182</button>
+          <button class="tab-btn" data-tab="turnstile">Turnstile</button>
+          <button class="tab-btn" data-tab="neckdeep">Neck Deep</button>
+        </div>
+
+        <div id="blink" class="tab-content active card">
+          <h3>Artistic Depth — Blink-182</h3>
+          <div class="meta">Core DNA without copying arrangements, lyrics, or themes verbatim</div>
+          <ul>
+            <li><strong>Playful + Honest:</strong> Mix lighthearted humor with real emotional vulnerability.</li>
+            <li><strong>Melodic Hooks:</strong> Write memorable choruses that reach wider audiences without losing punk drive.</li>
+            <li><strong>Distinct Eras:</strong> Treat visual eras as intentional chapters rather than repeating past clichés.</li>
+          </ul>
+        </div>
+
+        <div id="turnstile" class="tab-content card">
+          <h3>Agility — Turnstile</h3>
+          <div class="meta">Movement, fresh color &amp; scene-bridging energy</div>
+          <ul>
+            <li><strong>Color &amp; Visual Shift:</strong> Move beyond dark/monochrome defaults toward brighter, fresher tones.</li>
+            <li><strong>Fluid Movement:</strong> Keep the project dynamic and relevant (<em>kekinian</em>) across scenes.</li>
+            <li><strong>Community Momentum:</strong> Foster inclusive spaces where audiences feel part of a movement.</li>
+          </ul>
+        </div>
+
+        <div id="neckdeep" class="tab-content card">
+          <h3>Stage Power — Neck Deep</h3>
+          <div class="meta">Live command &amp; crowd connection beyond wardrobe</div>
+          <ul>
+            <li><strong>Crowd Sing-Along Drive:</strong> Build high-energy collective moments that pull the room in.</li>
+            <li><strong>High-Tension Pacing:</strong> Keep live sets immediate, kinetic, and engaging from start to finish.</li>
+            <li><strong>Presence Beyond Outfits:</strong> Stand out through stage command and connection, not just clothes.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. Band Reference Case Studies: Dongker, Turnstile, FSTVLST -->
+      <section id="references">
+        <div class="section-title">
+          <span>Band References</span>
+          <span class="section-sub">Dongker · Turnstile · FSTVLST</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-ref-tab="ref-dongker">Dongker</button>
+          <button class="tab-btn" data-ref-tab="ref-turnstile">Turnstile</button>
+          <button class="tab-btn" data-ref-tab="ref-fstvlst">FSTVLST</button>
+        </div>
+
+        <div id="ref-dongker" class="tab-content active card">
+          <span class="pill-tag">Case Study 01</span>
+          <h3>Dongker</h3>
+          <div class="meta">Grassroots movements, public spaces &amp; raw punk presence</div>
+          <ul>
+            <li><strong>Story:</strong> Grounded in art/campus/grassroots energy with honest, relatable themes.</li>
+            <li><strong>Audience Approach:</strong> Treats listeners as active participants in a shared scene.</li>
+            <li><strong>Activation &amp; Marketing:</strong> Connects music with public/community spaces (such as Priok, UGM, and under Pasupati) and social/cultural initiatives.</li>
+            <li><strong>Performance:</strong> High-impact, unmistakable live energy that draws big crowds in unconventional spaces.</li>
+          </ul>
+        </div>
+
+        <div id="ref-turnstile" class="tab-content card">
+          <span class="pill-tag">Case Study 02</span>
+          <h3>Turnstile</h3>
+          <div class="meta">Hardcore roots with vibrant color &amp; global crossover reach</div>
+          <ul>
+            <li><strong>Story:</strong> Evolves across releases while staying rooted in core punk/hardcore spirit.</li>
+            <li><strong>Audience Approach:</strong> Builds an open, high-trust movement that bridges underground and wider audiences.</li>
+            <li><strong>Activation &amp; Marketing:</strong> Uses cohesive visual worlds, pop/pastel color accents, and community moments to spark cultural buzz.</li>
+            <li><strong>Performance:</strong> High-motion, infectious stage power that turns crowds into an active force.</li>
+          </ul>
+        </div>
+
+        <div id="ref-fstvlst" class="tab-content card">
+          <span class="pill-tag">Case Study 03 · Jogja</span>
+          <h3>FSTVLST (“Jefferson”)</h3>
+          <div class="meta">Colorful modern identity, iconic local places &amp; non-cheesy MVs</div>
+          <ul>
+            <li><strong>Story:</strong> Rooted in Jogja creative culture with sharp, non-cliché storytelling.</li>
+            <li><strong>Audience Approach:</strong> Close, communal bond with listeners in Jogja and beyond.</li>
+            <li><strong>Activation &amp; Marketing:</strong> Vibrant social palette and creative concepts like <em>“Jefferson”</em> (<em>Senam Kesegaran Jefferson</em>) tied to meaningful/iconic local locations rather than generic or cheesy plots.</li>
+            <li><strong>Performance:</strong> Expressive, engaging live shows with strong personality.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Pillars Breakdown -->
+      <section id="pillars">
+        <div class="section-title">
+          <span>2027 Pillars</span>
+          <span class="section-sub">Tap to expand</span>
+        </div>
+
+        <div class="accordion-item open">
+          <button class="accordion-btn" type="button">
+            <span>1. Sonic Direction &amp; Collabs</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>Co-Writing &amp; Co-Producing:</strong> Partner with outside musicians and draw from international references.</li>
+              <li><strong>Recommended Collabs:</strong> Shaggydog, Jeblogs, SKANDAL, and Farid Stevy for co-writing and co-producing tracks.</li>
+              <li><strong>Member Skills:</strong> Spotlight each band member's musical strengths.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button">
+            <span>2. Story &amp; Narrative</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>Kedaerahan &amp; Grassroots:</strong> Keep Jogja identity and grassroots movement energy central.</li>
+              <li><strong>Subtle Politics:</strong> Light, grounded political perspectives (<em>tipis-tipis politik</em>).</li>
+              <li><strong>Javanese Cultural Collabs:</strong> Collaborate with acts tied to Javanese roots—Shaggydog, Famy Jengs, and SKANDAL.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button">
+            <span>3. Visual Identity &amp; MV</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>Meaningful Key Visual:</strong> Well-prepared logo and color system with clear meaning (no aimless drawing).</li>
+              <li><strong>Wardrobe &amp; Video Postcard:</strong> More color, less all-black, and urban Instagram <em>video postcards</em>.</li>
+              <li><strong>MV Guidelines:</strong> Highlight band persona with higher quality; avoid cheesy storylines and typical Jogja grading.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button">
+            <span>4. Social Media &amp; Activations</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>Feed &amp; Poster Fix:</strong> Reduce poster overload (or create a separate account), evaluate feed reset, add personal photos and artist captions.</li>
+              <li><strong>Activations:</strong> Sunday morning <em>bapak-bapak</em> activities and exploratory community activations.</li>
+              <li><strong>Roadmap &amp; Benchmarks:</strong> Quarterly timeline with clear <em>why</em>/references, benchmarked against FSTVLST, Dongker, and Turnstile.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Quarterly Rollout -->
+      <section id="roadmap">
+        <div class="section-title">
+          <span>2027 Rollout</span>
+          <span class="section-sub">Q1 – Q4 Sequence</span>
+        </div>
+        <div class="timeline">
+          <div class="quarter-box">
+            <div class="q-label">Q1 · Foundation &amp; Audit</div>
+            <div class="q-text">Lock mainstream reach rooted in Jogja and Pop Punk/Indie/grassroots positioning; review Dongker, Turnstile, and FSTVLST; decide feed/poster setup and budget.</div>
+          </div>
+          <div class="quarter-box">
+            <div class="q-label">Q2 · Identity &amp; Sonic Prep</div>
+            <div class="q-text">Build meaningful Key Visual, shift wardrobe/color and urban video postcards, shape story angles, and start co-writing/co-producing.</div>
+          </div>
+          <div class="quarter-box">
+            <div class="q-label">Q3 · Production &amp; Collabs</div>
+            <div class="q-text">Produce high-persona MVs (no cheesy plots or cliché Jogja grading) and lock in collaborations with Shaggydog, Famy Jengs, SKANDAL, Jeblogs, and Farid Stevy.</div>
+          </div>
+          <div class="quarter-box">
+            <div class="q-label">Q4 · Launch &amp; Activation</div>
+            <div class="q-text">Roll out refreshed visuals, personal/artist-captioned posts, and Sunday morning activations; review 2027 milestones.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary Mobile Navigation">
+      <a href="#overview">Overview</a>
+      <a href="#triangle">Triangle</a>
+      <a href="#references">Bands</a>
+      <a href="#roadmap">2027 Plan</a>
+    </nav>
+  </div>
+
+  <script>
+    // Reference Triangle Tabs
+    const triButtons = document.querySelectorAll("[data-tab]");
+    triButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        triButtons.forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#triangle .tab-content").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Band Reference Tabs (Dongker / Turnstile / FSTVLST)
+    const refButtons = document.querySelectorAll("[data-ref-tab]");
+    refButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-ref-tab");
+        refButtons.forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#references .tab-content").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Pillar Accordions
+    const accordionButtons = document.querySelectorAll(".accordion-btn");
+    accordionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        const icon = btn.querySelector("span:last-child");
+        icon.textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
